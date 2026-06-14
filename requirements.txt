@@ -1,0 +1,20 @@
+# Transport & Auth
+pywinrm==0.4.3
+requests==2.31.0
+requests-ntlm==1.2.0
+
+# AD/LDAP/SMB internals
+impacket==0.12.0
+ldap3==2.9.1
+
+# Report rendering
+jinja2==3.1.4
+markupsafe==2.1.5
+
+# CLI UX
+rich==13.7.1
+click==8.1.7
+pyyaml==6.0.1
+
+# Risk scoring & data
+pandas==2.2.0

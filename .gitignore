@@ -1,0 +1,12 @@
+.env
+.env.*
+*.pem
+*.key
+reports/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+.vscode/
+.idea/

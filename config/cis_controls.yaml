@@ -1,0 +1,67 @@
+# CIS Microsoft Windows Server 2019 Benchmark v3.0.0
+# Mapeado a MITRE ATT&CK donde aplica
+
+cis_controls:
+  registry:
+    - id: "CIS-18.9.85.1"
+      description: "Ensure Windows Defender is enabled"
+      path: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender"
+      key: "DisableAntiSpyware"
+      expected_value: 0
+      severity: "CRITICAL"
+      mitre: "T1562.001"
+
+    - id: "CIS-2.3.1.1"
+      description: "Ensure accounts Guest is disabled"
+      path: "HKLM\\SAM\\SAM\\Domains\\Account\\Users\\Names\\Guest"
+      key: "disabled"
+      expected_value: 1
+      severity: "HIGH"
+      mitre: "T1078.001"
+
+    - id: "CIS-18.3.3"
+      description: "SMB v1 must be disabled"
+      path: "HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters"
+      key: "SMB1"
+      expected_value: 0
+      severity: "CRITICAL"
+      mitre: "T1210"
+
+    - id: "CIS-17.1.1"
+      description: "Audit Credential Validation must be enabled"
+      path: "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa"
+      key: "AuditBaseObjects"
+      expected_value: 1
+      severity: "HIGH"
+      mitre: "T1003"
+
+  services:
+    - id: "CIS-SVC-001"
+      name: "Telnet"
+      service_name: "TlntSvr"
+      expected_state: "stopped"
+      expected_startup: "disabled"
+      severity: "CRITICAL"
+      mitre: "T1021"
+
+    - id: "CIS-SVC-002"
+      name: "Remote Registry"
+      service_name: "RemoteRegistry"
+      expected_state: "stopped"
+      expected_startup: "disabled"
+      severity: "HIGH"
+      mitre: "T1012"
+
+    - id: "CIS-SVC-003"
+      name: "Print Spooler"
+      service_name: "Spooler"
+      expected_state: "stopped"
+      expected_startup: "disabled"
+      severity: "HIGH"
+      mitre: "T1547"
+
+  network:
+    smb_signing_required: true
+    rdp_nla_required: true
+    max_open_shares: 3
+    dangerous_ports: [23, 135, 137, 138, 139, 445, 3389, 5985, 5986]
